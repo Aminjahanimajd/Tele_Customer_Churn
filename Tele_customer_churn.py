@@ -7,7 +7,7 @@ from sklearn.preprocessing import LabelEncoder, OneHotEncoder, StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
-from sklearn.metrics import accuracy_score, confusion_matrix, precision_score, recall_score, classification_report
+from sklearn.metrics import accuracy_score, confusion_matrix, precision_score, recall_score, f1_score, classification_report
 import matplotlib.pyplot as plt
 import seaborn as sns
 
@@ -98,21 +98,42 @@ print("Recall:", recall_score(y_test, y_pred_svm))
 print("Confusion Matrix:\n", confusion_matrix(y_test, y_pred_svm))
 print("Classification Report:\n", classification_report(y_test, y_pred_svm))
 
-# Step 8 (Optional): Try Random Forest and SVM
+# Step 8: Results Summary (for easier reporting and README updates)
+results_summary = pd.DataFrame([
+    {
+        "Model": "Logistic Regression",
+        "Accuracy": accuracy_score(y_test, y_pred_lr),
+        "Precision": precision_score(y_test, y_pred_lr),
+        "Recall": recall_score(y_test, y_pred_lr),
+        "F1-Score": f1_score(y_test, y_pred_lr)
+    },
+    {
+        "Model": "Random Forest",
+        "Accuracy": accuracy_score(y_test, y_pred_rf),
+        "Precision": precision_score(y_test, y_pred_rf),
+        "Recall": recall_score(y_test, y_pred_rf),
+        "F1-Score": f1_score(y_test, y_pred_rf)
+    },
+    {
+        "Model": "SVM (Linear)",
+        "Accuracy": accuracy_score(y_test, y_pred_svm),
+        "Precision": precision_score(y_test, y_pred_svm),
+        "Recall": recall_score(y_test, y_pred_svm),
+        "F1-Score": f1_score(y_test, y_pred_svm)
+    }
+]).sort_values(by="F1-Score", ascending=False).reset_index(drop=True)
 
-# Random Forest
-rf = RandomForestClassifier(random_state=42)
-rf.fit(X_train, y_train)
-y_pred_rf = rf.predict(X_test)
+print("\n=== Results Summary (Churn=1) ===")
+print(results_summary.to_string(index=False, float_format=lambda x: f"{x:.4f}"))
 
-# SVM
-svm = SVC()
-svm.fit(X_train, y_train)
-y_pred_svm = svm.predict(X_test)
+best_model = results_summary.iloc[0]
+print(
+    f"\nBest model by F1-Score: {best_model['Model']} "
+    f"(F1={best_model['F1-Score']:.4f}, Recall={best_model['Recall']:.4f})"
+)
 
-# Compare models
-print("\nRandom Forest Accuracy:", accuracy_score(y_test, y_pred_rf))
-print("SVM Accuracy:", accuracy_score(y_test, y_pred_svm))
+results_summary.to_csv("model_results_summary.csv", index=False)
+print("Saved comparison table to model_results_summary.csv")
 
 # Feature importance from Random Forest
 importances = rf.feature_importances_
