@@ -1,42 +1,67 @@
 # Tele Customer Churn Prediction
 
-This repository contains an end-to-end machine learning workflow for predicting customer churn in a telecommunications company. The project demonstrates practical data cleaning, feature engineering, model training, and evaluation using a real-world churn dataset.
+This project predicts telecom customer churn and compares multiple classification models using the Telco Customer Churn dataset. It is designed as a practical retention-analytics workflow: identify likely churners, quantify model trade-offs, and highlight the strongest predictive drivers.
 
-## Project Overview
+## Business Storyline
 
-Customer churn prediction helps telecom providers identify users at risk of leaving, so retention actions can be taken proactively. In this project, the following steps are implemented:
+Telecom churn is costly: when a customer leaves, acquisition costs increase and recurring revenue drops. The core question in this project is:
 
-- Data loading and initial inspection
-- Data cleaning and type conversion
-- Categorical feature encoding
-- Train-test split and feature scaling
-- Training multiple classification models
-- Performance evaluation using standard classification metrics
-- Feature-importance visualization
+"Given a customer's service profile, contract type, billing behavior, and tenure, can we detect churn risk early enough to intervene?"
 
-## Dataset
+This repository answers that question by building a full modeling pipeline and benchmarking 3 algorithms on the same train/test split.
 
-- File: `WA_Fn-UseC_-Telco-Customer-Churn.csv`
-- Target variable: `Churn`
-- Domain: Telecommunications customer behavior
+## Dataset and Scope
 
-The script converts `TotalCharges` to numeric, removes invalid rows, and drops `customerID` before modeling.
+- Dataset: `WA_Fn-UseC_-Telco-Customer-Churn.csv`
+- Original rows: 7043
+- Rows after cleaning: 7032
+- Removed during cleaning: 11 rows (invalid/blank `TotalCharges` after numeric conversion)
+- Target: `Churn` (1 = churn, 0 = retained)
 
-## Models Implemented
+## What the Pipeline Does
 
-The project currently trains and evaluates:
+1. Loads and inspects raw customer data.
+2. Drops non-predictive identifier (`customerID`).
+3. Converts `TotalCharges` to numeric and removes invalid rows.
+4. Encodes categorical variables:
+	 - Binary mapping for columns such as `Partner`, `Dependents`, and `PaperlessBilling`
+	 - One-hot encoding for multi-class service and payment columns
+5. Splits data into train/test sets (80/20, `random_state=42`).
+6. Scales features with `StandardScaler`.
+7. Trains and evaluates:
+	 - Logistic Regression
+	 - Random Forest
+	 - Support Vector Machine (linear kernel)
+8. Exports top feature importances from Random Forest to `feature_importance_plot.png`.
 
-- Logistic Regression
-- Random Forest Classifier
-- Support Vector Machine (SVM)
+## Numerical Results (From Current Run)
 
-Model performance is reported with:
+Test set size: 1407 customers
 
-- Accuracy
-- Precision
-- Recall
-- Confusion Matrix
-- Classification Report
+| Model | Accuracy | Precision (Churn) | Recall (Churn) | F1 (Churn) |
+|------|----------|-------------------|----------------|------------|
+| Logistic Regression | 0.7875 | 0.6206 | 0.5160 | 0.5600 |
+| Random Forest | 0.7868 | 0.6360 | 0.4626 | 0.5400 |
+| SVM (Linear) | **0.7953** | **0.6361** | **0.5374** | **0.5800** |
+
+### Confusion Matrices
+
+- Logistic Regression: `[[915, 118], [181, 193]]`
+- Random Forest: `[[934, 99], [201, 173]]`
+- SVM (Linear): `[[918, 115], [173, 201]]`
+
+## Model Comparison and Interpretation
+
+- SVM (Linear) is the strongest overall in this run.
+	- Best accuracy (0.7953)
+	- Best churn recall (0.5374), meaning it detects more true churners than the other two models
+	- Best churn F1 (0.58), giving the strongest precision-recall balance
+- Random Forest is the most conservative for churn detection.
+	- It has competitive precision (0.6360) but the lowest recall (0.4626), so it misses more churners
+- Logistic Regression is stable and interpretable.
+	- Slightly lower than SVM but still balanced and reliable as a baseline
+
+If retention campaigns prioritize catching as many churners as possible, SVM is the best candidate from this benchmark.
 
 ## Project Structure
 
@@ -49,49 +74,33 @@ Model performance is reported with:
 |-- LICENSE
 ```
 
-## Requirements
+## Environment Setup
 
-Install Python 3.9+ and the following packages:
-
-- pandas
-- numpy
-- scikit-learn
-- matplotlib
-- seaborn
-
-You can install dependencies with:
+Install Python 3.9+ and dependencies:
 
 ```bash
 pip install pandas numpy scikit-learn matplotlib seaborn
 ```
 
-## How to Run
-
-1. Clone the repository.
-2. Ensure the dataset CSV is in the project root.
-3. Run the script:
+## Run the Project
 
 ```bash
 python Tele_customer_churn.py
 ```
 
-The script will print model metrics to the console and save a feature importance figure as `feature_importance_plot.png`.
+Expected outputs:
 
-## Methodology Summary
+- Console metrics for all models
+- Classification reports and confusion matrices
+- Saved chart: `feature_importance_plot.png`
 
-1. Remove non-informative identifier (`customerID`).
-2. Convert `TotalCharges` to numeric and drop resulting null rows.
-3. Encode binary and categorical features.
-4. Split data into training and test sets.
-5. Scale features using `StandardScaler`.
-6. Train and compare multiple classifiers.
-7. Visualize top features from a Random Forest model.
+## Notes for Improvement
 
-## Notes
-
-- The current script is written as a single executable pipeline in one file.
-- For production or collaboration use, consider refactoring into modular components (data processing, training, evaluation, visualization).
+- Add cross-validation to reduce single-split variance.
+- Tune hyperparameters (`C`, `gamma`, tree depth, etc.) for fairer model optimization.
+- Add ROC-AUC and PR-AUC for deeper churn-risk evaluation under class imbalance.
+- Persist trained pipeline (encoder + scaler + model) for production scoring.
 
 ## License
 
-This project is licensed under the terms defined in the `LICENSE` file.
+This project is licensed under the terms in the `LICENSE` file.
