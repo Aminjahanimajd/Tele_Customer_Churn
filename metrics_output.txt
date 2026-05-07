@@ -1,0 +1,141 @@
+   customerID  gender  SeniorCitizen  ... MonthlyCharges TotalCharges  Churn
+0  7590-VHVEG  Female              0  ...          29.85        29.85     No
+1  5575-GNVDE    Male              0  ...          56.95       1889.5     No
+2  3668-QPYBK    Male              0  ...          53.85       108.15    Yes
+3  7795-CFOCW    Male              0  ...          42.30      1840.75     No
+4  9237-HQITU  Female              0  ...          70.70       151.65    Yes
+
+[5 rows x 21 columns]
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 7043 entries, 0 to 7042
+Data columns (total 21 columns):
+ #   Column            Non-Null Count  Dtype  
+---  ------            --------------  -----  
+ 0   customerID        7043 non-null   object 
+ 1   gender            7043 non-null   object 
+ 2   SeniorCitizen     7043 non-null   int64  
+ 3   Partner           7043 non-null   object 
+ 4   Dependents        7043 non-null   object 
+ 5   tenure            7043 non-null   int64  
+ 6   PhoneService      7043 non-null   object 
+ 7   MultipleLines     7043 non-null   object 
+ 8   InternetService   7043 non-null   object 
+ 9   OnlineSecurity    7043 non-null   object 
+ 10  OnlineBackup      7043 non-null   object 
+ 11  DeviceProtection  7043 non-null   object 
+ 12  TechSupport       7043 non-null   object 
+ 13  StreamingTV       7043 non-null   object 
+ 14  StreamingMovies   7043 non-null   object 
+ 15  Contract          7043 non-null   object 
+ 16  PaperlessBilling  7043 non-null   object 
+ 17  PaymentMethod     7043 non-null   object 
+ 18  MonthlyCharges    7043 non-null   float64
+ 19  TotalCharges      7043 non-null   object 
+ 20  Churn             7043 non-null   object 
+dtypes: float64(1), int64(2), object(18)
+memory usage: 1.1+ MB
+None
+customerID          0
+gender              0
+SeniorCitizen       0
+Partner             0
+Dependents          0
+tenure              0
+PhoneService        0
+MultipleLines       0
+InternetService     0
+OnlineSecurity      0
+OnlineBackup        0
+DeviceProtection    0
+TechSupport         0
+StreamingTV         0
+StreamingMovies     0
+Contract            0
+PaperlessBilling    0
+PaymentMethod       0
+MonthlyCharges      0
+TotalCharges        0
+Churn               0
+dtype: int64
+gender              0
+SeniorCitizen       0
+Partner             0
+Dependents          0
+tenure              0
+PhoneService        0
+MultipleLines       0
+InternetService     0
+OnlineSecurity      0
+OnlineBackup        0
+DeviceProtection    0
+TechSupport         0
+StreamingTV         0
+StreamingMovies     0
+Contract            0
+PaperlessBilling    0
+PaymentMethod       0
+MonthlyCharges      0
+TotalCharges        0
+Churn               0
+dtype: int64
+Logistic Regression Results:
+Accuracy: 0.7874911158493249
+Precision: 0.6205787781350482
+Recall: 0.516042780748663
+Confusion Matrix:
+ [[915 118]
+ [181 193]]
+Classification Report:
+               precision    recall  f1-score   support
+
+           0       0.83      0.89      0.86      1033
+           1       0.62      0.52      0.56       374
+
+    accuracy                           0.79      1407
+   macro avg       0.73      0.70      0.71      1407
+weighted avg       0.78      0.79      0.78      1407
+
+Random Forest Classification Report:
+Accuracy: 0.7867803837953091
+Precision: 0.6360294117647058
+Recall: 0.4625668449197861
+Confusion Matrix:
+ [[934  99]
+ [201 173]]
+Classification Report:
+               precision    recall  f1-score   support
+
+           0       0.82      0.90      0.86      1033
+           1       0.64      0.46      0.54       374
+
+    accuracy                           0.79      1407
+   macro avg       0.73      0.68      0.70      1407
+weighted avg       0.77      0.79      0.77      1407
+
+
+SVM Classification Report:
+Accuracy: 0.7953091684434968
+Precision: 0.6360759493670886
+Recall: 0.5374331550802139
+Confusion Matrix:
+ [[918 115]
+ [173 201]]
+Classification Report:
+               precision    recall  f1-score   support
+
+           0       0.84      0.89      0.86      1033
+           1       0.64      0.54      0.58       374
+
+    accuracy                           0.80      1407
+   macro avg       0.74      0.71      0.72      1407
+weighted avg       0.79      0.80      0.79      1407
+
+
+=== Results Summary (Churn=1) ===
+              Model  Accuracy  Precision  Recall  F1-Score
+       SVM (Linear)    0.7953     0.6361  0.5374    0.5826
+Logistic Regression    0.7875     0.6206  0.5160    0.5635
+      Random Forest    0.7868     0.6360  0.4626    0.5356
+
+Best model by F1-Score: SVM (Linear) (F1=0.5826, Recall=0.5374)
+Saved comparison table to model_results_summary.csv
